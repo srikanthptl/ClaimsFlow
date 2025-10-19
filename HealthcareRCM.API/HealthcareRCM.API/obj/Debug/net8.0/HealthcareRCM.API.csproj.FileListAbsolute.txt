@@ -1,0 +1,8 @@
+/home/runner/workspace/HealthcareRCM.API/HealthcareRCM.API/obj/Debug/net8.0/HealthcareRCM.API.csproj.AssemblyReference.cache
+/home/runner/workspace/HealthcareRCM.API/HealthcareRCM.API/obj/Debug/net8.0/HealthcareRCM.API.GeneratedMSBuildEditorConfig.editorconfig
+/home/runner/workspace/HealthcareRCM.API/HealthcareRCM.API/obj/Debug/net8.0/HealthcareRCM.API.AssemblyInfoInputs.cache
+/home/runner/workspace/HealthcareRCM.API/HealthcareRCM.API/obj/Debug/net8.0/HealthcareRCM.API.AssemblyInfo.cs
+/home/runner/workspace/HealthcareRCM.API/HealthcareRCM.API/obj/Debug/net8.0/HealthcareRCM.API.csproj.CoreCompileInputs.cache
+/home/runner/workspace/HealthcareRCM.API/HealthcareRCM.API/obj/Debug/net8.0/HealthcareRCM.API.MvcApplicationPartsAssemblyInfo.cs
+/home/runner/workspace/HealthcareRCM.API/HealthcareRCM.API/obj/Debug/net8.0/HealthcareRCM.API.MvcApplicationPartsAssemblyInfo.cache
+/home/runner/workspace/HealthcareRCM.API/HealthcareRCM.API/obj/Debug/net8.0/HealthcareRCM.API.sourcelink.json
