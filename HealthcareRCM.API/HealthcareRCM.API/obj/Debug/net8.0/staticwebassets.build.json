@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "UfBFC3tMuUH5Im48z14zNZ8IgUe7aTKVc4CDlroZcTg=",
+  "Source": "HealthcareRCM.API",
+  "BasePath": "_content/HealthcareRCM.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

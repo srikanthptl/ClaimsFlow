@@ -32,10 +32,6 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
             options.UseSqlServer(connectionString);
         }
     }
-    else
-    {
-        options.UseInMemoryDatabase("HealthcareRCM");
-    }
 });
 
 var jwtSecret = builder.Configuration["Jwt:SecretKey"] ?? "your-secret-key-change-in-production-min-32-chars";

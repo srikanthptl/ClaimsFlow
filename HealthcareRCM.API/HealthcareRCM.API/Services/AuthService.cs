@@ -33,10 +33,10 @@ namespace HealthcareRCM.API.Services
 
             var claims = new[]
             {
-                new Claim("sub", user.Id.ToString()),
-                new Claim(JwtRegisteredClaimNames.UniqueName, user.Username),
-                new Claim(ClaimTypes.Role, user.Role),
-                new Claim(ClaimTypes.Name, user.FullName)
+                new System.Security.Claims.Claim("sub", user.Id.ToString()),
+                new System.Security.Claims.Claim(JwtRegisteredClaimNames.UniqueName, user.Username),
+                new System.Security.Claims.Claim(ClaimTypes.Role, user.Role),
+                new System.Security.Claims.Claim(ClaimTypes.Name, user.FullName)
             };
 
             var token = new JwtSecurityToken(
