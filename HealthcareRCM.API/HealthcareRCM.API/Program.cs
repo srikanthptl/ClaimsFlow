@@ -63,6 +63,7 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ICsvProcessingService, CsvProcessingService>();
+builder.Services.AddScoped<IAutomationService, AutomationService>();
 
 builder.Services.AddControllers();
 
