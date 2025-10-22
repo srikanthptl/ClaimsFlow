@@ -10,34 +10,25 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
 {
-    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
-        ?? Environment.GetEnvironmentVariable("DATABASE_URL");
+    var connectionString = builder.Configuration.GetConnectionString("AzureSqlConnection");
     
     if (string.IsNullOrEmpty(connectionString))
     {
-        connectionString = "Host=localhost;Port=5432;Database=healthcarercm;Username=postgres;Password=postgres";
+        connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
     }
     
-    if (connectionString.StartsWith("postgres://") || connectionString.StartsWith("postgresql://"))
+    if (string.IsNullOrEmpty(connectionString))
     {
-        var uri = new Uri(connectionString);
-        var username = uri.UserInfo.Split(':')[0];
-        var password = uri.UserInfo.Split(':')[1];
-        var host = uri.Host;
-        var port = uri.Port;
-        var database = uri.LocalPath.TrimStart('/');
-        
-        connectionString = $"Host={host};Port={port};Database={database};Username={username};Password={password};SSL Mode=Require;Trust Server Certificate=true";
-        options.UseNpgsql(connectionString);
+        throw new InvalidOperationException("No SQL Server connection string configured. Please set ConnectionStrings:DefaultConnection or ConnectionStrings:AzureSqlConnection in appsettings.json");
     }
-    else if (connectionString.Contains("Server=") || connectionString.Contains("Data Source="))
+    
+    options.UseSqlServer(connectionString, sqlServerOptions =>
     {
-        options.UseSqlServer(connectionString);
-    }
-    else
-    {
-        options.UseNpgsql(connectionString);
-    }
+        sqlServerOptions.EnableRetryOnFailure(
+            maxRetryCount: 5,
+            maxRetryDelay: TimeSpan.FromSeconds(30),
+            errorNumbersToAdd: null);
+    });
 });
 
 var jwtSecret = builder.Configuration["Jwt:SecretKey"] ?? "your-secret-key-change-in-production-min-32-chars";
