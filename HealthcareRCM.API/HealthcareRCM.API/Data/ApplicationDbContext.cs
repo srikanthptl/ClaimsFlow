@@ -22,11 +22,6 @@ namespace HealthcareRCM.API.Data
             {
                 entity.HasIndex(e => e.Username).IsUnique();
                 entity.HasIndex(e => e.Email).IsUnique();
-
-                entity.HasOne(e => e.Creator)
-                    .WithMany(e => e.CreatedUsers)
-                    .HasForeignKey(e => e.CreatedBy)
-                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             modelBuilder.Entity<Claim>(entity =>
@@ -38,21 +33,6 @@ namespace HealthcareRCM.API.Data
             modelBuilder.Entity<Ticket>(entity =>
             {
                 entity.HasIndex(e => e.TicketNumber).IsUnique();
-
-                entity.HasOne(e => e.AssignedAgent)
-                    .WithMany(u => u.AssignedTickets)
-                    .HasForeignKey(e => e.AssignedTo)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasOne(e => e.Assigner)
-                    .WithMany(u => u.AssignedByTickets)
-                    .HasForeignKey(e => e.AssignedBy)
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                entity.HasOne(e => e.Creator)
-                    .WithMany(u => u.CreatedTickets)
-                    .HasForeignKey(e => e.CreatedBy)
-                    .OnDelete(DeleteBehavior.Restrict);
             });
         }
     }

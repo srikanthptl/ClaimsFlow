@@ -22,8 +22,6 @@ namespace HealthcareRCM.API.Controllers
         public async Task<ActionResult<List<Ticket>>> GetTickets()
         {
             var tickets = await _context.Tickets
-                .Include(t => t.AssignedAgent)
-                .Include(t => t.Creator)
                 .OrderByDescending(t => t.CreatedAt)
                 .ToListAsync();
 

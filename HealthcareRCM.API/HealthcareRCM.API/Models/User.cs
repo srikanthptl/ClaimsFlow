@@ -34,19 +34,5 @@ namespace HealthcareRCM.API.Models
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
         public int? CreatedBy { get; set; }
-
-        [ForeignKey("CreatedBy")]
-        public User? Creator { get; set; }
-
-        public ICollection<User> CreatedUsers { get; set; } = new List<User>();
-
-        [InverseProperty("AssignedAgent")]
-        public ICollection<Ticket> AssignedTickets { get; set; } = new List<Ticket>();
-
-        [InverseProperty("Assigner")]
-        public ICollection<Ticket> AssignedByTickets { get; set; } = new List<Ticket>();
-
-        [InverseProperty("Creator")]
-        public ICollection<Ticket> CreatedTickets { get; set; } = new List<Ticket>();
     }
 }

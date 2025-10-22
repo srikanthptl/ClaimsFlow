@@ -54,14 +54,5 @@ namespace HealthcareRCM.API.Models
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
         public DateTime? ResolvedAt { get; set; }
-
-        [ForeignKey("AssignedTo")]
-        public User? AssignedAgent { get; set; }
-
-        [ForeignKey("AssignedBy")]
-        public User? Assigner { get; set; }
-
-        [ForeignKey("CreatedBy")]
-        public User? Creator { get; set; }
     }
 }

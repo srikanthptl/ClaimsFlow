@@ -13,24 +13,30 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
         ?? Environment.GetEnvironmentVariable("DATABASE_URL");
     
-    if (!string.IsNullOrEmpty(connectionString))
+    if (string.IsNullOrEmpty(connectionString))
     {
-        if (connectionString.StartsWith("postgres://"))
-        {
-            var uri = new Uri(connectionString);
-            var username = uri.UserInfo.Split(':')[0];
-            var password = uri.UserInfo.Split(':')[1];
-            var host = uri.Host;
-            var port = uri.Port;
-            var database = uri.LocalPath.TrimStart('/');
-            
-            connectionString = $"Host={host};Port={port};Database={database};Username={username};Password={password};SSL Mode=Require;Trust Server Certificate=true";
-            options.UseNpgsql(connectionString);
-        }
-        else
-        {
-            options.UseSqlServer(connectionString);
-        }
+        connectionString = "Host=localhost;Port=5432;Database=healthcarercm;Username=postgres;Password=postgres";
+    }
+    
+    if (connectionString.StartsWith("postgres://") || connectionString.StartsWith("postgresql://"))
+    {
+        var uri = new Uri(connectionString);
+        var username = uri.UserInfo.Split(':')[0];
+        var password = uri.UserInfo.Split(':')[1];
+        var host = uri.Host;
+        var port = uri.Port;
+        var database = uri.LocalPath.TrimStart('/');
+        
+        connectionString = $"Host={host};Port={port};Database={database};Username={username};Password={password};SSL Mode=Require;Trust Server Certificate=true";
+        options.UseNpgsql(connectionString);
+    }
+    else if (connectionString.Contains("Server=") || connectionString.Contains("Data Source="))
+    {
+        options.UseSqlServer(connectionString);
+    }
+    else
+    {
+        options.UseNpgsql(connectionString);
     }
 });
 
