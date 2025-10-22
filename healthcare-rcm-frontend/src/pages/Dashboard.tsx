@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Container, Row, Col, Card, Badge, Button } from 'react-bootstrap';
+import { Container, Row, Col, Card, Badge, Button, Table } from 'react-bootstrap';
 import { Chart as ChartJS, ArcElement, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
 import { Pie, Bar } from 'react-chartjs-2';
 
@@ -24,33 +24,33 @@ const Dashboard: React.FC = () => {
       count: stats.criticalPriority, 
       label: 'Critical Priority', 
       color: '#dc3545', 
-      bgGradient: 'linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%)',
-      icon: '⚠️',
-      buttonText: 'View Critical'
+      bgColor: '#dc3545',
+      icon: 'fa-exclamation-triangle',
+      description: 'Immediate attention required'
     },
     { 
       count: stats.highPriority, 
       label: 'High Priority', 
       color: '#fd7e14', 
-      bgGradient: 'linear-gradient(135deg, #ffa726 0%, #fb8c00 100%)',
-      icon: '📊',
-      buttonText: 'View High'
+      bgColor: '#fd7e14',
+      icon: 'fa-arrow-up',
+      description: 'Requires prompt action'
     },
     { 
       count: stats.mediumPriority, 
       label: 'Medium Priority', 
-      color: '#17a2b8', 
-      bgGradient: 'linear-gradient(135deg, #29b6f6 0%, #039be5 100%)',
-      icon: '📈',
-      buttonText: 'View Medium'
+      color: '#0d6efd', 
+      bgColor: '#0d6efd',
+      icon: 'fa-minus',
+      description: 'Normal processing'
     },
     { 
       count: stats.lowPriority, 
       label: 'Low Priority', 
       color: '#28a745', 
-      bgGradient: 'linear-gradient(135deg, #66bb6a 0%, #43a047 100%)',
-      icon: '✅',
-      buttonText: 'View Low'
+      bgColor: '#28a745',
+      icon: 'fa-check-circle',
+      description: 'Low urgency items'
     }
   ];
 
@@ -69,226 +69,255 @@ const Dashboard: React.FC = () => {
     datasets: [{
       label: 'Claims Count',
       data: [850, 1200, 980, 650, 541],
-      backgroundColor: 'rgba(102, 126, 234, 0.8)',
-      borderColor: 'rgba(102, 126, 234, 1)',
+      backgroundColor: '#1976d2',
+      borderColor: '#1976d2',
       borderWidth: 1
     }]
   };
 
   return (
-    <div style={{ background: '#f4f6f9', minHeight: '100vh', paddingBottom: '40px' }}>
-      {/* Top Bar */}
-      <div style={{
-        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-        color: 'white',
-        padding: '20px 0',
-        marginBottom: '30px',
-        boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-      }}>
-        <Container>
-          <div className="d-flex justify-content-between align-items-center">
-            <div>
-              <h4 className="mb-1" style={{ fontWeight: 'bold' }}>
-                <i className="fas fa-chart-line me-2"></i>
-                Dashboard Overview
-              </h4>
-              <p className="mb-0" style={{ opacity: 0.9, fontSize: '14px' }}>
-                Monitor your claims, track performance, and manage your AR workflow
-              </p>
-            </div>
-            <Button 
-              variant="light" 
-              size="sm"
-              style={{ 
-                borderRadius: '20px',
-                padding: '8px 20px',
-                fontWeight: '500'
-              }}
-            >
-              <i className="fas fa-download me-2"></i>
-              Generate Report
-            </Button>
-          </div>
-        </Container>
-      </div>
-
-      <Container>
-        {/* Top Stats Cards */}
-        <Row className="mb-4">
-          <Col md={6} className="mb-3">
-            <Card style={{
-              border: 'none',
-              borderRadius: '15px',
-              background: 'linear-gradient(135deg, #4e54c8 0%, #8f94fb 100%)',
-              color: 'white',
-              boxShadow: '0 8px 16px rgba(78, 84, 200, 0.3)',
-              height: '100%'
-            }}>
-              <Card.Body className="d-flex justify-content-between align-items-center p-4">
-                <div>
-                  <h2 style={{ fontSize: '48px', fontWeight: 'bold', marginBottom: '5px' }}>
-                    {stats.totalClaims.toLocaleString()}
-                  </h2>
-                  <p style={{ fontSize: '16px', marginBottom: 0, opacity: 0.9 }}>Total Claims</p>
-                </div>
-                <div style={{ fontSize: '50px', opacity: 0.3 }}>
-                  <i className="fas fa-file-medical"></i>
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-          <Col md={6} className="mb-3">
-            <Card style={{
-              border: 'none',
-              borderRadius: '15px',
-              background: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
-              color: 'white',
-              boxShadow: '0 8px 16px rgba(17, 153, 142, 0.3)',
-              height: '100%'
-            }}>
-              <Card.Body className="d-flex justify-content-between align-items-center p-4">
-                <div>
-                  <h2 style={{ fontSize: '48px', fontWeight: 'bold', marginBottom: '5px' }}>
-                    ${(stats.totalBalance / 1000000).toFixed(2)}M
-                  </h2>
-                  <p style={{ fontSize: '16px', marginBottom: 0, opacity: 0.9 }}>Total Balance</p>
-                </div>
-                <div style={{ fontSize: '50px', opacity: 0.3 }}>
-                  <i className="fas fa-dollar-sign"></i>
-                </div>
-              </Card.Body>
-            </Card>
-          </Col>
-        </Row>
+    <div style={{ background: '#f5f7fa', minHeight: '100vh', paddingBottom: '40px' }}>
+      <Container fluid style={{ padding: '30px' }}>
+        <h4 className="mb-4" style={{ fontWeight: '600', color: '#2c3e50' }}>
+          <i className="fas fa-tachometer-alt me-2"></i>
+          Dashboard Overview
+        </h4>
 
         {/* Priority Cards */}
         <Row className="mb-4">
           {priorityCards.map((priority, index) => (
-            <Col lg={3} md={6} className="mb-3" key={index}>
+            <Col xl={3} lg={6} md={6} className="mb-3" key={index}>
               <Card style={{
                 border: 'none',
-                borderRadius: '15px',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+                borderRadius: '8px',
+                boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
                 overflow: 'hidden',
-                transition: 'transform 0.2s, box-shadow 0.2s',
-                cursor: 'pointer'
+                borderLeft: `4px solid ${priority.bgColor}`,
+                transition: 'transform 0.2s',
+                cursor: 'pointer',
+                background: 'white'
               }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-5px)';
-                e.currentTarget.style.boxShadow = '0 8px 20px rgba(0,0,0,0.15)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)';
-              }}>
-                <Card.Body className="text-center p-4">
-                  <div style={{ fontSize: '40px', marginBottom: '15px' }}>
-                    {priority.icon}
+              onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-3px)'}
+              onMouseLeave={(e) => e.currentTarget.style.transform = 'translateY(0)'}>
+                <Card.Body className="p-4">
+                  <div className="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                      <h6 style={{ 
+                        color: '#6c757d', 
+                        fontSize: '13px', 
+                        fontWeight: '600',
+                        textTransform: 'uppercase',
+                        marginBottom: '8px'
+                      }}>
+                        {priority.label}
+                      </h6>
+                      <h2 style={{ 
+                        fontSize: '36px', 
+                        fontWeight: 'bold', 
+                        color: priority.color,
+                        marginBottom: '5px',
+                        lineHeight: 1
+                      }}>
+                        {priority.count.toLocaleString()}
+                      </h2>
+                    </div>
+                    <div style={{ 
+                      fontSize: '32px', 
+                      color: priority.color,
+                      opacity: 0.7
+                    }}>
+                      <i className={`fas ${priority.icon}`}></i>
+                    </div>
                   </div>
-                  <h2 style={{ 
-                    fontSize: '42px', 
-                    fontWeight: 'bold', 
-                    color: priority.color,
-                    marginBottom: '8px'
-                  }}>
-                    {priority.count.toLocaleString()}
-                  </h2>
                   <p style={{ 
-                    fontSize: '14px', 
+                    fontSize: '12px', 
                     color: '#6c757d',
-                    marginBottom: '15px',
-                    fontWeight: '500'
+                    marginBottom: 0
                   }}>
-                    {priority.label}
+                    {priority.description}
                   </p>
-                  <Button 
-                    size="sm"
-                    style={{
-                      background: priority.bgGradient,
-                      border: 'none',
-                      borderRadius: '20px',
-                      padding: '6px 20px',
-                      fontSize: '13px',
-                      fontWeight: '500',
-                      color: 'white',
-                      width: '100%'
-                    }}
-                  >
-                    {priority.buttonText}
-                  </Button>
                 </Card.Body>
               </Card>
             </Col>
           ))}
         </Row>
 
-        {/* Quick Stats Row */}
+        {/* Stats Cards */}
         <Row className="mb-4">
-          <Col md={4} className="mb-3">
+          <Col lg={4} md={6} className="mb-3">
             <Card style={{
               border: 'none',
-              borderRadius: '15px',
-              background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-              color: 'white',
-              boxShadow: '0 4px 12px rgba(102, 126, 234, 0.3)'
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'white'
             }}>
-              <Card.Body className="p-3">
+              <Card.Body className="p-4">
                 <div className="d-flex justify-content-between align-items-center">
                   <div>
-                    <div className="d-flex align-items-center mb-1">
-                      <i className="fas fa-bolt me-2"></i>
-                      <span style={{ fontSize: '12px', opacity: 0.9 }}>QUICK ACTIONS</span>
-                    </div>
-                    <p style={{ fontSize: '14px', marginBottom: 0 }}>Streamline workflow</p>
+                    <h6 style={{ color: '#6c757d', fontSize: '13px', fontWeight: '600', marginBottom: '8px' }}>
+                      TOTAL CLAIMS
+                    </h6>
+                    <h3 style={{ fontSize: '28px', fontWeight: 'bold', color: '#2c3e50', marginBottom: 0 }}>
+                      {stats.totalClaims.toLocaleString()}
+                    </h3>
                   </div>
-                  <div style={{ fontSize: '24px', opacity: 0.3 }}>
-                    <i className="fas fa-rocket"></i>
+                  <div style={{ 
+                    fontSize: '36px', 
+                    color: '#1976d2',
+                    opacity: 0.3
+                  }}>
+                    <i className="fas fa-file-medical"></i>
                   </div>
                 </div>
               </Card.Body>
             </Card>
           </Col>
-          <Col md={4} className="mb-3">
+          <Col lg={4} md={6} className="mb-3">
             <Card style={{
               border: 'none',
-              borderRadius: '15px',
-              background: 'white',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'white'
             }}>
-              <Card.Body className="p-3">
+              <Card.Body className="p-4">
                 <div className="d-flex justify-content-between align-items-center">
                   <div>
-                    <div className="d-flex align-items-center mb-1">
-                      <Badge bg="success" className="me-2">ONLINE</Badge>
-                      <span style={{ fontSize: '12px', color: '#6c757d' }}>SYSTEM STATUS</span>
-                    </div>
-                    <p style={{ fontSize: '14px', marginBottom: 0, color: '#495057' }}>All systems operational</p>
+                    <h6 style={{ color: '#6c757d', fontSize: '13px', fontWeight: '600', marginBottom: '8px' }}>
+                      TOTAL BALANCE
+                    </h6>
+                    <h3 style={{ fontSize: '28px', fontWeight: 'bold', color: '#28a745', marginBottom: 0 }}>
+                      ${(stats.totalBalance / 1000000).toFixed(2)}M
+                    </h3>
                   </div>
-                  <div style={{ fontSize: '24px', color: '#28a745' }}>
-                    <i className="fas fa-check-circle"></i>
+                  <div style={{ 
+                    fontSize: '36px', 
+                    color: '#28a745',
+                    opacity: 0.3
+                  }}>
+                    <i className="fas fa-dollar-sign"></i>
                   </div>
                 </div>
               </Card.Body>
             </Card>
           </Col>
-          <Col md={4} className="mb-3">
+          <Col lg={4} md={12} className="mb-3">
             <Card style={{
               border: 'none',
-              borderRadius: '15px',
-              background: 'white',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.08)'
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'white'
             }}>
-              <Card.Body className="p-3">
+              <Card.Body className="p-4">
                 <div className="d-flex justify-content-between align-items-center">
                   <div>
-                    <div className="d-flex align-items-center mb-1">
-                      <Badge bg="info" className="me-2">{stats.activeUsers}</Badge>
-                      <span style={{ fontSize: '12px', color: '#6c757d' }}>ACTIVE USERS</span>
-                    </div>
-                    <p style={{ fontSize: '14px', marginBottom: 0, color: '#495057' }}>Currently online: {stats.activeUsers}</p>
+                    <h6 style={{ color: '#6c757d', fontSize: '13px', fontWeight: '600', marginBottom: '8px' }}>
+                      ACTIVE USERS
+                    </h6>
+                    <h3 style={{ fontSize: '28px', fontWeight: 'bold', color: '#17a2b8', marginBottom: 0 }}>
+                      {stats.activeUsers}
+                    </h3>
                   </div>
-                  <div style={{ fontSize: '24px', color: '#17a2b8' }}>
+                  <div style={{ 
+                    fontSize: '36px', 
+                    color: '#17a2b8',
+                    opacity: 0.3
+                  }}>
                     <i className="fas fa-users"></i>
+                  </div>
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
+        </Row>
+
+        {/* Quick Actions & System Status */}
+        <Row className="mb-4">
+          <Col lg={4} md={6} className="mb-3">
+            <Card style={{
+              border: 'none',
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'white',
+              height: '100%'
+            }}>
+              <Card.Body className="p-4">
+                <h6 style={{ fontWeight: '600', marginBottom: '20px', color: '#2c3e50' }}>
+                  <i className="fas fa-bolt me-2" style={{ color: '#ffc107' }}></i>
+                  Quick Actions
+                </h6>
+                <div className="d-grid gap-2">
+                  <Button variant="outline-primary" size="sm" style={{ borderRadius: '6px', fontSize: '13px' }}>
+                    <i className="fas fa-upload me-2"></i>
+                    Upload Claims
+                  </Button>
+                  <Button variant="outline-success" size="sm" style={{ borderRadius: '6px', fontSize: '13px' }}>
+                    <i className="fas fa-file-export me-2"></i>
+                    Generate Report
+                  </Button>
+                  <Button variant="outline-info" size="sm" style={{ borderRadius: '6px', fontSize: '13px' }}>
+                    <i className="fas fa-sync me-2"></i>
+                    Refresh Data
+                  </Button>
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col lg={4} md={6} className="mb-3">
+            <Card style={{
+              border: 'none',
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'white',
+              height: '100%'
+            }}>
+              <Card.Body className="p-4">
+                <h6 style={{ fontWeight: '600', marginBottom: '20px', color: '#2c3e50' }}>
+                  <i className="fas fa-server me-2" style={{ color: '#28a745' }}></i>
+                  System Status
+                </h6>
+                <div>
+                  <div className="d-flex justify-content-between align-items-center mb-2">
+                    <span style={{ fontSize: '13px' }}>API Server</span>
+                    <Badge bg="success">ONLINE</Badge>
+                  </div>
+                  <div className="d-flex justify-content-between align-items-center mb-2">
+                    <span style={{ fontSize: '13px' }}>Database</span>
+                    <Badge bg="success">CONNECTED</Badge>
+                  </div>
+                  <div className="d-flex justify-content-between align-items-center">
+                    <span style={{ fontSize: '13px' }}>Last Sync</span>
+                    <Badge bg="secondary">2 mins ago</Badge>
+                  </div>
+                </div>
+              </Card.Body>
+            </Card>
+          </Col>
+          <Col lg={4} md={12} className="mb-3">
+            <Card style={{
+              border: 'none',
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'linear-gradient(135deg, #1976d2 0%, #1565c0 100%)',
+              color: 'white',
+              height: '100%'
+            }}>
+              <Card.Body className="p-4">
+                <h6 style={{ fontWeight: '600', marginBottom: '15px' }}>
+                  <i className="fas fa-calendar-check me-2"></i>
+                  Today's Summary
+                </h6>
+                <div>
+                  <div className="d-flex justify-content-between mb-2">
+                    <span style={{ fontSize: '13px', opacity: 0.9 }}>Claims Processed</span>
+                    <strong>{stats.processing}</strong>
+                  </div>
+                  <div className="d-flex justify-content-between mb-2">
+                    <span style={{ fontSize: '13px', opacity: 0.9 }}>Completion Rate</span>
+                    <strong>89%</strong>
+                  </div>
+                  <div className="d-flex justify-content-between">
+                    <span style={{ fontSize: '13px', opacity: 0.9 }}>Avg. Response Time</span>
+                    <strong>2.4 min</strong>
                   </div>
                 </div>
               </Card.Body>
@@ -301,19 +330,17 @@ const Dashboard: React.FC = () => {
           <Col lg={6} className="mb-3">
             <Card style={{
               border: 'none',
-              borderRadius: '15px',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'white',
               height: '100%'
             }}>
               <Card.Body className="p-4">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h5 style={{ fontWeight: 'bold', color: '#2c3e50', marginBottom: 0 }}>
-                    <i className="fas fa-chart-pie me-2" style={{ color: '#667eea' }}></i>
-                    Claims by Status
-                  </h5>
-                  <Badge bg="secondary" pill>Live</Badge>
-                </div>
-                <div style={{ height: '300px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <h6 style={{ fontWeight: '600', marginBottom: '20px', color: '#2c3e50' }}>
+                  <i className="fas fa-chart-pie me-2" style={{ color: '#1976d2' }}></i>
+                  Claims by Status
+                </h6>
+                <div style={{ height: '280px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Pie data={statusPieData} options={{ 
                     responsive: true, 
                     maintainAspectRatio: false,
@@ -334,19 +361,17 @@ const Dashboard: React.FC = () => {
           <Col lg={6} className="mb-3">
             <Card style={{
               border: 'none',
-              borderRadius: '15px',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.08)',
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'white',
               height: '100%'
             }}>
               <Card.Body className="p-4">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h5 style={{ fontWeight: 'bold', color: '#2c3e50', marginBottom: 0 }}>
-                    <i className="fas fa-chart-bar me-2" style={{ color: '#667eea' }}></i>
-                    Aging Breakdown
-                  </h5>
-                  <Badge bg="secondary" pill>Updated</Badge>
-                </div>
-                <div style={{ height: '300px' }}>
+                <h6 style={{ fontWeight: '600', marginBottom: '20px', color: '#2c3e50' }}>
+                  <i className="fas fa-chart-bar me-2" style={{ color: '#1976d2' }}></i>
+                  Aging Breakdown
+                </h6>
+                <div style={{ height: '280px' }}>
                   <Bar data={agingBarData} options={{ 
                     responsive: true, 
                     maintainAspectRatio: false,
@@ -369,68 +394,65 @@ const Dashboard: React.FC = () => {
           </Col>
         </Row>
 
-        {/* Today's Summary */}
+        {/* Recent Activity */}
         <Row>
           <Col lg={12}>
             <Card style={{
               border: 'none',
-              borderRadius: '15px',
-              background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-              color: 'white',
-              boxShadow: '0 8px 16px rgba(240, 147, 251, 0.3)'
+              borderRadius: '8px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.1)',
+              background: 'white'
             }}>
               <Card.Body className="p-4">
-                <div className="d-flex justify-content-between align-items-center">
-                  <div>
-                    <h5 style={{ fontWeight: 'bold', marginBottom: '10px' }}>
-                      <i className="fas fa-calendar-check me-2"></i>
-                      Today's Summary
-                    </h5>
-                    <p style={{ marginBottom: 0, opacity: 0.9 }}>
-                      Claims Processed: <strong>{stats.processing}</strong> | 
-                      Active Users: <strong>{stats.activeUsers}</strong> | 
-                      Completion Rate: <strong>89%</strong>
-                    </p>
-                  </div>
-                  <div style={{ 
-                    background: 'rgba(255,255,255,0.2)', 
-                    borderRadius: '50%',
-                    width: '60px',
-                    height: '60px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '30px'
-                  }}>
-                    <i className="fas fa-trophy"></i>
-                  </div>
-                </div>
+                <h6 style={{ fontWeight: '600', marginBottom: '20px', color: '#2c3e50' }}>
+                  <i className="fas fa-history me-2" style={{ color: '#1976d2' }}></i>
+                  Recent Activity
+                </h6>
+                <Table hover responsive style={{ fontSize: '13px', marginBottom: 0 }}>
+                  <thead style={{ background: '#f8f9fa' }}>
+                    <tr>
+                      <th>Time</th>
+                      <th>Action</th>
+                      <th>User</th>
+                      <th>Claim ID</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>10:45 AM</td>
+                      <td>Claim Updated</td>
+                      <td>John Doe</td>
+                      <td>CLM-2024-001</td>
+                      <td><Badge bg="success">Resolved</Badge></td>
+                    </tr>
+                    <tr>
+                      <td>10:32 AM</td>
+                      <td>Claim Assigned</td>
+                      <td>Jane Smith</td>
+                      <td>CLM-2024-002</td>
+                      <td><Badge bg="info">In Progress</Badge></td>
+                    </tr>
+                    <tr>
+                      <td>10:15 AM</td>
+                      <td>New Claim</td>
+                      <td>System</td>
+                      <td>CLM-2024-003</td>
+                      <td><Badge bg="warning">Pending</Badge></td>
+                    </tr>
+                    <tr>
+                      <td>09:58 AM</td>
+                      <td>Claim Updated</td>
+                      <td>Mike Johnson</td>
+                      <td>CLM-2024-004</td>
+                      <td><Badge bg="success">Resolved</Badge></td>
+                    </tr>
+                  </tbody>
+                </Table>
               </Card.Body>
             </Card>
           </Col>
         </Row>
-
-        {/* Floating Action Button */}
-        <Button 
-          style={{
-            position: 'fixed',
-            bottom: '30px',
-            right: '30px',
-            width: '60px',
-            height: '60px',
-            borderRadius: '50%',
-            background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-            border: 'none',
-            boxShadow: '0 8px 16px rgba(102, 126, 234, 0.4)',
-            fontSize: '24px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1000
-          }}
-        >
-          <i className="fas fa-plus"></i>
-        </Button>
       </Container>
     </div>
   );

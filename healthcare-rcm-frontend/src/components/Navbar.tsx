@@ -83,7 +83,8 @@ const Navbar: React.FC = () => {
             </Nav.Link>
             
             <Nav.Link 
-              href="#"
+              as={Link} 
+              to="/performance"
               style={{
                 color: 'white',
                 padding: '18px 16px',
@@ -101,7 +102,8 @@ const Navbar: React.FC = () => {
             </Nav.Link>
             
             <Nav.Link 
-              href="#"
+              as={Link} 
+              to="/compliance"
               style={{
                 color: 'white',
                 padding: '18px 16px',
@@ -157,7 +159,8 @@ const Navbar: React.FC = () => {
             </Nav.Link>
             
             <Nav.Link 
-              href="#"
+              as={Link} 
+              to="/knowledge"
               style={{
                 color: 'white',
                 padding: '18px 16px',
@@ -175,7 +178,8 @@ const Navbar: React.FC = () => {
             </Nav.Link>
             
             <Nav.Link 
-              href="#"
+              as={Link} 
+              to="/wellness"
               style={{
                 color: 'white',
                 padding: '18px 16px',
@@ -193,7 +197,8 @@ const Navbar: React.FC = () => {
             </Nav.Link>
             
             <Nav.Link 
-              href="#"
+              as={Link} 
+              to="/upload"
               style={{
                 color: 'white',
                 padding: '18px 16px',

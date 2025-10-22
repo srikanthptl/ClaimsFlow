@@ -8,6 +8,11 @@ import Claims from './pages/Claims';
 import Users from './pages/Users';
 import Tickets from './pages/Tickets';
 import Automation from './pages/Automation';
+import Compliance from './pages/Compliance';
+import Knowledge from './pages/Knowledge';
+import Wellness from './pages/Wellness';
+import Performance from './pages/Performance';
+import Upload from './pages/Upload';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import './App.css';
@@ -62,6 +67,46 @@ const AppRoutes: React.FC = () => {
           element={
             <ProtectedRoute>
               <Automation />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/compliance"
+          element={
+            <ProtectedRoute>
+              <Compliance />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/knowledge"
+          element={
+            <ProtectedRoute>
+              <Knowledge />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/wellness"
+          element={
+            <ProtectedRoute>
+              <Wellness />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/performance"
+          element={
+            <ProtectedRoute>
+              <Performance />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/upload"
+          element={
+            <ProtectedRoute>
+              <Upload />
             </ProtectedRoute>
           }
         />
