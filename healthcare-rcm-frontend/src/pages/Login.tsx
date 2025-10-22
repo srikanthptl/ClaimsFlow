@@ -8,8 +8,13 @@ const Login: React.FC = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-  const { login } = useAuth();
+  const { login, loginDemo } = useAuth();
   const navigate = useNavigate();
+
+  const handleDemoLogin = (role: 'admin' | 'agent') => {
+    loginDemo(role);
+    navigate('/dashboard');
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -167,6 +172,52 @@ const Login: React.FC = () => {
                     <p style={{ marginBottom: '0' }}>
                       <strong>Agent:</strong> agent / agent123
                     </p>
+                  </div>
+                </div>
+
+                <div style={{
+                  marginTop: '20px',
+                  padding: '20px',
+                  background: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                  borderRadius: '10px',
+                  textAlign: 'center'
+                }}>
+                  <p style={{ 
+                    fontSize: '14px',
+                    fontWeight: '600',
+                    color: 'white',
+                    marginBottom: '12px'
+                  }}>
+                    <i className="fas fa-eye me-2"></i>
+                    Preview All Pages (No Backend Required)
+                  </p>
+                  <div className="d-flex gap-2">
+                    <Button
+                      variant="light"
+                      size="sm"
+                      onClick={() => handleDemoLogin('admin')}
+                      style={{
+                        flex: 1,
+                        fontWeight: '500',
+                        borderRadius: '8px'
+                      }}
+                    >
+                      <i className="fas fa-user-shield me-1"></i>
+                      Demo as Admin
+                    </Button>
+                    <Button
+                      variant="light"
+                      size="sm"
+                      onClick={() => handleDemoLogin('agent')}
+                      style={{
+                        flex: 1,
+                        fontWeight: '500',
+                        borderRadius: '8px'
+                      }}
+                    >
+                      <i className="fas fa-user me-1"></i>
+                      Demo as Agent
+                    </Button>
                   </div>
                 </div>
               </Card.Body>

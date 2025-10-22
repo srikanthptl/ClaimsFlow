@@ -11,6 +11,7 @@ interface User {
 interface AuthContextType {
   user: User | null;
   login: (username: string, password: string) => Promise<void>;
+  loginDemo: (role: 'admin' | 'agent') => void;
   logout: () => void;
   isAuthenticated: boolean;
   isAdmin: boolean;
@@ -56,6 +57,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
+  const loginDemo = (role: 'admin' | 'agent') => {
+    const demoUser = role === 'admin' 
+      ? {
+          userId: 1,
+          username: 'demo-admin',
+          role: 'Admin',
+          fullName: 'Demo Administrator',
+        }
+      : {
+          userId: 2,
+          username: 'demo-agent',
+          role: 'Agent',
+          fullName: 'Demo Agent',
+        };
+    
+    localStorage.setItem('token', 'demo-token');
+    setUser(demoUser);
+  };
+
   const logout = () => {
     localStorage.removeItem('token');
     setUser(null);
@@ -74,9 +94,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         user,
         login,
+        loginDemo,
         logout,
         isAuthenticated: !!user,
-        isAdmin: user?.role === 'admin',
+        isAdmin: user?.role === 'Admin',
       }}
     >
       {children}
