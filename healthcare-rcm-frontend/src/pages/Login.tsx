@@ -27,61 +27,164 @@ const Login: React.FC = () => {
   };
 
   return (
-    <Container fluid className="vh-100 d-flex align-items-center justify-content-center bg-light">
-      <Row className="w-100">
-        <Col md={6} lg={4} className="mx-auto">
-          <Card className="shadow">
-            <Card.Body className="p-5">
-              <div className="text-center mb-4">
-                <h2 className="fw-bold text-primary">Healthcare RCM</h2>
-                <p className="text-muted">AR Follow-Up Engine</p>
-              </div>
+    <div style={{
+      minHeight: '100vh',
+      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '20px'
+    }}>
+      <Container>
+        <Row className="justify-content-center">
+          <Col xs={12} sm={10} md={8} lg={5} xl={4}>
+            <Card style={{ 
+              border: 'none', 
+              borderRadius: '15px',
+              boxShadow: '0 10px 40px rgba(0,0,0,0.2)'
+            }}>
+              <Card.Body style={{ padding: '40px' }}>
+                <div className="text-center mb-4">
+                  <div style={{
+                    width: '80px',
+                    height: '80px',
+                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                    borderRadius: '50%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    margin: '0 auto 20px',
+                    fontSize: '40px',
+                    color: 'white'
+                  }}>
+                    <i className="fas fa-hospital"></i>
+                  </div>
+                  <h2 style={{ 
+                    fontWeight: 'bold',
+                    color: '#333',
+                    marginBottom: '5px'
+                  }}>Healthcare RCM</h2>
+                  <p style={{ 
+                    color: '#6c757d',
+                    fontSize: '14px',
+                    marginBottom: '0'
+                  }}>AR Follow-Up Engine</p>
+                </div>
 
-              {error && <Alert variant="danger">{error}</Alert>}
+                {error && (
+                  <Alert variant="danger" style={{ borderRadius: '10px' }}>
+                    {error}
+                  </Alert>
+                )}
 
-              <Form onSubmit={handleSubmit}>
-                <Form.Group className="mb-3">
-                  <Form.Label>Username</Form.Label>
-                  <Form.Control
-                    type="text"
-                    placeholder="Enter username"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    required
-                  />
-                </Form.Group>
+                <Form onSubmit={handleSubmit}>
+                  <Form.Group className="mb-3">
+                    <Form.Label style={{ fontWeight: '500', color: '#495057' }}>
+                      Username
+                    </Form.Label>
+                    <Form.Control
+                      type="text"
+                      placeholder="Enter your username"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      required
+                      style={{
+                        borderRadius: '10px',
+                        padding: '12px 15px',
+                        border: '1px solid #ced4da',
+                        fontSize: '15px'
+                      }}
+                    />
+                  </Form.Group>
 
-                <Form.Group className="mb-4">
-                  <Form.Label>Password</Form.Label>
-                  <Form.Control
-                    type="password"
-                    placeholder="Enter password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
-                </Form.Group>
+                  <Form.Group className="mb-4">
+                    <Form.Label style={{ fontWeight: '500', color: '#495057' }}>
+                      Password
+                    </Form.Label>
+                    <Form.Control
+                      type="password"
+                      placeholder="Enter your password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      style={{
+                        borderRadius: '10px',
+                        padding: '12px 15px',
+                        border: '1px solid #ced4da',
+                        fontSize: '15px'
+                      }}
+                    />
+                  </Form.Group>
 
-                <Button
-                  variant="primary"
-                  type="submit"
-                  className="w-100"
-                  disabled={loading}
-                >
-                  {loading ? 'Logging in...' : 'Login'}
-                </Button>
-              </Form>
+                  <Button
+                    type="submit"
+                    disabled={loading}
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      borderRadius: '10px',
+                      border: 'none',
+                      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                      fontSize: '16px',
+                      fontWeight: '500',
+                      marginBottom: '20px'
+                    }}
+                  >
+                    {loading ? (
+                      <>
+                        <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                        Logging in...
+                      </>
+                    ) : (
+                      <>
+                        <i className="fas fa-sign-in-alt me-2"></i>
+                        Login
+                      </>
+                    )}
+                  </Button>
+                </Form>
 
-              <div className="mt-4 text-center text-muted small">
-                <p className="mb-1">Demo Credentials:</p>
-                <p className="mb-0">Admin: admin / admin123</p>
-                <p className="mb-0">Agent: agent / agent123</p>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
-    </Container>
+                <div style={{
+                  marginTop: '25px',
+                  padding: '20px',
+                  background: '#f8f9fa',
+                  borderRadius: '10px',
+                  textAlign: 'center'
+                }}>
+                  <p style={{ 
+                    fontSize: '13px',
+                    fontWeight: '600',
+                    color: '#495057',
+                    marginBottom: '10px'
+                  }}>
+                    <i className="fas fa-info-circle me-2"></i>
+                    Demo Credentials
+                  </p>
+                  <div style={{ fontSize: '13px', color: '#6c757d' }}>
+                    <p style={{ marginBottom: '5px' }}>
+                      <strong>Admin:</strong> admin / admin123
+                    </p>
+                    <p style={{ marginBottom: '0' }}>
+                      <strong>Agent:</strong> agent / agent123
+                    </p>
+                  </div>
+                </div>
+              </Card.Body>
+            </Card>
+
+            <div className="text-center mt-3">
+              <p style={{ 
+                color: 'white',
+                fontSize: '13px',
+                textShadow: '0 1px 3px rgba(0,0,0,0.3)'
+              }}>
+                © 2025 Healthcare RCM. All rights reserved.
+              </p>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </div>
   );
 };
 
