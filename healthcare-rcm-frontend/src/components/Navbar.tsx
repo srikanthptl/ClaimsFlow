@@ -28,7 +28,6 @@ const Navbar: React.FC = () => {
             {isAdmin && (
               <Nav.Link as={Link} to="/users">Users</Nav.Link>
             )}
-            <Nav.Link as={Link} to="/analytics">Analytics</Nav.Link>
           </Nav>
           <Nav>
             <NavDropdown title={user?.fullName || 'User'} id="user-dropdown" align="end">
