@@ -180,6 +180,7 @@ workspace/
 - **Added Swagger/OpenAPI Documentation** - Interactive API testing
 - **Created React Components** - Dashboard, Claims, Users, Tickets, Automation pages
 - **Configured Workflows** - Automated frontend dev server on port 5000
+- **Cleaned up Python files** - Removed all legacy Python code, keeping only .NET, React, and SQL files
 
 ## Default Credentials (Development)
 
