@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HealthcareRCM.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9edbf22ec56f9ad2724fc4c363a0c403d1ed6bdf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aebbbda39d2579ab5f9b17807715bd7925bd1a4a")]
 [assembly: System.Reflection.AssemblyProductAttribute("HealthcareRCM.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HealthcareRCM.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
